@@ -201,7 +201,7 @@ jobs:
           echo "⚙️ Configure KernelSU Variants: $KSU_VARIANT (配置 KernelSU 变体: $KSU_VARIANT)"
           
           if [ "$KSU_VARIANT" == "SukiSU-Ultra" ]; then
-            curl -LSs "https://raw.githubusercontent.com/ShirkNeko/SukiSU-Ultra/susfs-dev/kernel/setup.sh" | bash -s susfs-dev
+            curl -LSs "https://raw.githubusercontent.com/a442127830/SukiSU-Ultra/susfs-dev/kernel/setup.sh" | sed 's#github.com/ShirkNeko/SukiSU-Ultra#github.com/a442127830/SukiSU-Ultra#g' | bash -s susfs-dev
           elif [ "$KSU_VARIANT" == "RKSU" ]; then
             curl -LSs "https://raw.githubusercontent.com/rsuntk/KernelSU/susfs-v1.5.5/kernel/setup.sh" | bash -s susfs-v1.5.5
           elif [ "$KSU_VARIANT" == "KernelSU" ]; then
@@ -244,9 +244,9 @@ jobs:
           scripts/config --file out/.config \
             -e KALLSYMS \
             -e KALLSYMS_ALL \
-            -d KPROBES \
+            -e KPROBES \
             -e HAVE_KPROBES \
-            -d KPROBE_EVENTS \
+            -e KPROBE_EVENTS \
             -e TMPFS_XATTR=y \
             -e TMPFS_POSIX_ACL \
             -e IP_NF_TARGET_TTL \
@@ -569,7 +569,7 @@ jobs:
         REPO_URL="https://github.com/yspbwx2010/kernel_xiaomi_sm8250_mod.git"
         GIT_COMMIT_ID=$(git ls-remote $REPO_URL HEAD | cut -f1)
         echo "GIT_COMMIT_ID=$GIT_COMMIT_ID" >> $GITHUB_ENV
-          
+            
     - name: 📤 Post to Release (发布到 Release)
       uses: softprops/action-gh-release@v1
       with:
